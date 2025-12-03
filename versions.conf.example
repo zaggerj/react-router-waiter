@@ -1,0 +1,34 @@
+# JavaScript Library Version Rules Configuration
+# Format: pattern|name_match|rule_descriptor|target_version
+# Shorter format: pattern|rule_descriptor|target_version
+#
+# name_match can be: exact (default), fuzzy, or regex
+# rule_descriptor format: rule_type:rule_value
+#
+# Rule types:
+#   exact:X.Y.Z       - Enforce exact version
+#   range:>=X <Y      - Accept version range
+#   regex:^pattern    - Match with regex
+#   map:OLD           - Map specific old version to new
+
+# React ecosystem - enforce React 17.x
+react|exact|range:>=17.0.0 <18.0.0|^17.0.2
+react-dom|exact|range:>=17.0.0 <18.0.0|^17.0.2
+
+# React Router - use fuzzy match for all react-router-* packages
+react-router|fuzzy|range:>=6.0.0 <7.0.0|^6.2.1
+
+# Webpack - enforce version 5.x
+webpack|exact|range:>=5.0.0 <6.0.0|^5.66.0
+
+# Babel packages - use regex to match all @babel/* packages
+@babel/.*|regex|range:>=7.16.0 <8.0.0|^7.16.7
+
+# TypeScript - enforce minimum version
+typescript|exact|range:>=4.5.0|^4.6.2
+
+# ESLint - exact version match
+eslint|exact|exact:7.32.0|7.32.0
+
+# Example: map old version to new
+# some-package|exact|map:1.0.0|2.0.0
